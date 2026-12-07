@@ -58,6 +58,20 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .run-choice { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
 .run-choice[aria-pressed=true] { border-left: 4px solid var(--accent); padding-left: 9px; background: var(--panel-strong); }
 .signed-note { padding: 13px 16px; background: var(--panel-strong); margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.readings-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.readings-title h2 { margin-bottom: 0; font-size: clamp(18px, 1.6vw, 23px); }
+.readings-note { font-size: 13px; margin-bottom: 12px; }
+.package-panel { margin-top: 20px; display: grid; gap: 16px; }
+.package-panel > h2 { margin-bottom: 0; }
+.package-lead { margin: 0; max-width: 92ch; }
+.package-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.package-card { display: grid; gap: 10px; align-content: start; padding: 18px; border: 1px solid var(--line); background: var(--bg); }
+.package-card h3 { margin: 0; }
+.package-card p { margin: 0; font-size: 13px; }
+.package-file-field { gap: 7px; }
+.package-file-field input[type=file] { min-height: auto; padding: 8px; font-size: 13px; }
+.package-file-name { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.feedback.feedback-ok { color: var(--good); }
 @media (max-width: 980px) {
   .masthead { gap: 16px; padding-inline: 23px; }
   .masthead nav { gap: 14px; justify-content: start; }

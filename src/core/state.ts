@@ -3,6 +3,8 @@ import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { evaluate } from '../domain/analysis'
 import { validateFields } from './validation'
+import { mergePackage, parseProofPackageText } from './package'
+import type { PackageImportResult } from './package'
 import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
@@ -52,6 +54,7 @@ export function createWorkspace() {
           parameters: { ...parameters },
           inputs: items.map(item => item.name + ' · ' + item.id),
           result: evaluate(items, parameters),
+          readings: items.map(item => ({ ...item, values: { ...item.values } })),
         }
         return commit({ ...current, runs: [run, ...current.runs] })
       } catch {
@@ -65,6 +68,31 @@ export function createWorkspace() {
       if (current.handoffs.some(handoff => handoff.runId === runId)) return '这份记录已签发。'
       const handoffs = [{ runId, at: new Date().toISOString(), note: note.trim() }, ...current.handoffs]
       return commit({ ...current, handoffs })
+    },
+    /**
+     * 导入校样包：先整包解析校验、再纯函数合并，最后一次性写入。
+     * 任何一步失败都不触碰当前批次；同一份包按演算/签发编号去重，重跑不新增。
+     */
+    importPackageText(text: string): PackageImportResult {
+      const failed: PackageImportResult = {
+        error: '',
+        addedRuns: 0,
+        addedHandoffs: 0,
+        skippedRuns: 0,
+        addedIds: [],
+      }
+      try {
+        const entries = parseProofPackageText(text)
+        const { next, result } = mergePackage(current, entries)
+        const writeError = commit(next)
+        if (writeError) return { ...result, error: writeError }
+        return result
+      } catch (error) {
+        return {
+          ...failed,
+          error: error instanceof Error ? error.message : '校样包导入失败，原批次已保留。',
+        }
+      }
     },
   }
 }

@@ -14,6 +14,15 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type Snapshot = {
+  id: string
+  at: string
+  scenario: string
+  parameters: Parameters
+  inputs: string[]
+  result: Result
+  /** 演算当时引用的记录读数快照；校样包随每份演算携带，台账后续修改不影响它。 */
+  readings?: Item[]
+}
 export type Handoff = { runId: string; at: string; note: string }
 export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
